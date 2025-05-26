@@ -1,0 +1,23 @@
+export const signIn = async ({ email, password }: { email: string; password: string; }) => {
+    try {
+        const { account } = await createAdminClient();
+        const session = await account.createEmailPasswordSession(email, password);
+        
+        // Set the session cookie for localhost
+        const projectId = process.env.NEXT_PUBLIC_APPWRITE_PROJECT;
+        const cookieName = `a_session_${projectId}`;
+        
+        (await cookies()).set(cookieName, session.secret, {
+            path: "/",
+            httpOnly: true,
+            sameSite: "strict",
+            secure: process.env.NODE_ENV === 'production',
+            maxAge: 60 * 60 * 24 * 365, // 1 year
+        });
+        
+        return parseStringify(session);
+    } catch (error) {
+        console.error("Error during sign in:", error);
+        throw error;
+    }
+}

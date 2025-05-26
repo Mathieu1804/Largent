@@ -1,11 +1,10 @@
-import React from 'react'
+// app/(auth)/sign-in/page.tsx
+import AuthForm from "@/components/AuthForm";
 
-const SignIn = () => {
+export default function SignInPage() {
   return (
-    <div>SignIn
-      
+    <div className="container mx-auto py-10">
+      <AuthForm type="sign-in" />
     </div>
-  )
+  );
 }
-
-export default SignIn

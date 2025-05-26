@@ -1,0 +1,30 @@
+  // Handle sign-in form submission
+  async function handleSignIn(values: SignInFormValues) {
+    setIsLoading(true);
+    setError(null);
+    setDebugInfo(null);
+
+    try {
+      console.log("🔍 Calling server-side signIn function");
+      
+      // Call your server-side signIn function
+      const result = await signIn({
+        email: values.userIdOrEmail, // Assuming it's an email
+        password: values.password
+      });
+
+      if (result) {
+        console.log("✅ Sign-in successful, redirecting to home");
+        // Redirect to home page
+        window.location.href = '/';
+      } else {
+        throw new Error("Sign-in failed - no result returned");
+      }
+
+    } catch (error: any) {
+      console.error("❌ Sign-in error:", error);
+      setError(error.message || "Sign-in failed. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  }
